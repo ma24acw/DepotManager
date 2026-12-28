@@ -31,88 +31,126 @@ public class Parcel {
      * Creates a parcel, validating every argument. A newly created parcel is
      * not collected.
      *
-     * @param id          the parcel ID: 'C' or 'X' followed by 2-3 digits
-     * @param weight      the weight (must be greater than zero)
-     * @param length      the length (must be greater than zero)
-     * @param width       the width (must be greater than zero)
-     * @param height      the height (must be greater than zero)
+     * @param id the parcel ID: 'C' or 'X' followed by 2-3 digits
+     * @param weight the weight (must be greater than zero)
+     * @param length the length (must be greater than zero)
+     * @param width the width (must be greater than zero)
+     * @param height the height (must be greater than zero)
      * @param daysInDepot the number of days in the depot (must not be negative)
      * @throws InvalidParcelDataException if any argument is invalid
      */
     public Parcel(String id, double weight, double length, double width,
-                  double height, int daysInDepot) throws InvalidParcelDataException {
-        // TODO: implement this constructor as described in the Javadoc above.
+            double height, int daysInDepot) throws InvalidParcelDataException {
+
+        // Validate parcel ID
+        if (id == null || !ID_PATTERN.matcher(id).matches()) {
+            throw new InvalidParcelDataException("Invalid parcel ID: " + id);
+        }
+
+        // Validate weight
+        // Validate weight
+        if (!Double.isFinite(weight) || weight <= 0) {
+            throw new InvalidParcelDataException("Invalid weight.");
+        }
+
+        // Validate dimensions
+        if (!Double.isFinite(length) || length <= 0) {
+            throw new InvalidParcelDataException("Invalid length.");
+        }
+
+        if (!Double.isFinite(width) || width <= 0) {
+            throw new InvalidParcelDataException("Invalid width.");
+        }
+
+        if (!Double.isFinite(height) || height <= 0) {
+            throw new InvalidParcelDataException("Invalid height.");
+        }
+
+        // Validate storage days
+        if (daysInDepot < 0) {
+            throw new InvalidParcelDataException("Days in depot cannot be negative.");
+        }
+
+        // Assign validated values
+        this.id = id;
+        this.weight = weight;
+        this.length = length;
+        this.width = width;
+        this.height = height;
+        this.daysInDepot = daysInDepot;
+
+        // A new parcel has not been collected
+        this.collected = false;
     }
 
     /**
      * @return the parcel ID
      */
     public String getId() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+
+        return id;
     }
 
     /**
      * @return the parcel weight
      */
     public double getWeight() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+
+        return weight;
     }
 
     /**
      * @return the parcel length
      */
     public double getLength() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+
+        return length;
     }
 
     /**
      * @return the parcel width
      */
     public double getWidth() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+
+        return width;
     }
 
     /**
      * @return the parcel height
      */
     public double getHeight() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+
+        return height;
     }
 
     /**
      * @return the number of days the parcel has been in the depot
      */
     public int getDaysInDepot() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+
+        return daysInDepot;
     }
 
     /**
      * @return true if the parcel has been collected
      */
     public boolean isCollected() {
-        // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+
+        return collected;
     }
 
     /**
      * @param collected the new collected status of the parcel
      */
     public void setCollected(boolean collected) {
-        // TODO: implement this method as described in the Javadoc above.
+        this.collected = collected;
     }
 
     /**
      * @return the volume of the parcel (length x width x height)
      */
     public double getVolume() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+        return length * width * height;
     }
 
     /**
@@ -123,8 +161,17 @@ public class Parcel {
      */
     @Override
     public boolean equals(Object o) {
-        // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        if (this == o) {
+            return true;
+        }
+
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        Parcel parcel = (Parcel) o;
+
+        return id.equals(parcel.id);
     }
 
     /**
@@ -132,17 +179,22 @@ public class Parcel {
      */
     @Override
     public int hashCode() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return id.hashCode();
     }
 
     /**
-     * @return a readable description that includes the ID, weight,
-     *         dimensions, days in depot and collected status
+     * @return a readable description that includes the ID, weight, dimensions,
+     * days in depot and collected status
      */
     @Override
     public String toString() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
-    }
-}
+        return "Parcel "
+                + "id='" + id + '\''
+                + ", weight=" + weight
+                + ", length=" + length
+                + ", width=" + width
+                + ", height=" + height
+                + ", daysInDepot=" + daysInDepot
+                + ", collected=" + collected;
+    } 
+}                

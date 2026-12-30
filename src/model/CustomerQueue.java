@@ -12,7 +12,6 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
-
 /**
  * Container class maintaining the queue of customers waiting to collect
  * their parcels, in strict first-in-first-out order.
@@ -28,35 +27,35 @@ public class CustomerQueue {
      * @throws IllegalArgumentException if customer is null
      */
     public void enqueue(Customer customer) {
-        // TODO: implement this method as described in the Javadoc above.
+        if (customer == null) {
+            throw new IllegalArgumentException("Customer cannot be null.");
+        }
+        queue.offer(customer);
     }
 
     /** Removes and returns the customer at the front of the queue, or null if empty. */
     public Customer dequeue() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return queue.poll();
     }
 
     /** Returns the customer at the front of the queue without removing them, or null if empty. */
     public Customer peek() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return queue.peek();
     }
 
     /**
      * @return true if no customers are waiting
      */
     public boolean isEmpty() {
-        // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        return queue.isEmpty();
+
     }
 
     /**
      * @return the number of customers waiting
      */
     public int size() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return queue.size();
     }
 
     /**
@@ -65,13 +64,19 @@ public class CustomerQueue {
      * Returns true if a matching customer was found and removed.
      */
     public boolean removeBySequenceNumber(int sequenceNumber) {
-        // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        Iterator<Customer> iterator = queue.iterator();
+        while (iterator.hasNext()) {
+            Customer customer = iterator.next();
+            if (customer.getSequenceNumber() == sequenceNumber) {
+                iterator.remove();
+                return true;
+            }
+        }
+        return false; 
     }
 
     /** An unmodifiable, ordered snapshot of the current queue, for display purposes. */
     public List<Customer> getQueueSnapshot() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return Collections.unmodifiableList(new ArrayList<>(queue));
     }
 }
